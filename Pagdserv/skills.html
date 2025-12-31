@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills - Drag0nservices</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <a class="skip-link" href="#mainContent">Skip to content</a>
+    <!-- Background particles -->
+    <div class="particles" id="particles"></div>
+
+
+    <!-- Shopping Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Shopping cart">
+        <div class="cart-header">
+            <h2>🛒 Shopping Cart</h2>
+            <button class="close-cart" onclick="toggleCart()" aria-label="Close cart">✕</button>
+        </div>
+        
+        <div class="cart-items" id="cartItems">
+            <p class="empty-cart">Your cart is empty</p>
+        </div>
+        
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">$0</span>
+            </div>
+            <button class="checkout-btn" onclick="checkout()" aria-label="Proceed to Discord checkout">
+                Proceed to Discord
+            </button>
+        </div>
+    </div>
+
+    <!-- Cart Overlay -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()" aria-hidden="true"></div>
+
+    <div id="siteHeader"></div> <!-- injected header will be loaded here via loadHeader() in script.js -->    
+
+    <main id="mainContent" class="site-main">
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <h1 class="page-title">⚔️ OSRS Skill Training Services</h1>
+            <p class="page-subtitle">Professional training for all 23 skills. Safe, fast, and affordable.</p>
+            <p class="price-note">💰 All prices are per 1M XP</p>
+        </div>
+    </section>
+
+    <!-- Filter Buttons -->
+    <section class="filter-section">
+        <div class="container">
+            <div class="filter-buttons">
+                <button type="button" class="filter-btn active" onclick="filterSkills('all')">All Skills</button>
+                <button type="button" class="filter-btn" onclick="filterSkills('combat')">Combat</button>
+                <button type="button" class="filter-btn" onclick="filterSkills('gathering')">Gathering</button>
+                <button type="button" class="filter-btn" onclick="filterSkills('production')">Production</button>
+                <button type="button" class="filter-btn" onclick="filterSkills('support')">Support</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Combat Skills -->
+    <section class="section" data-category="combat">
+        <div class="container">
+            <h2 class="section-title">⚔️ Combat Skills</h2>
+            <div class="skills-grid">
+                <!-- Attack -->
+                <div class="skill-card-new">
+                    <div class="skill-header-new">
+                        <img src="icons/attack_icon.png" alt="Attack" class="skill-icon-new">
+                        <h3>Attack</h3>
+                    </div>
+                    <p class="skill-desc">Increase melee accuracy</p>
+                    <div class="method-list">
+                        <div class="method-item">
+                            <span class="method-name">Gemstone Crabs</span>
+                            <span class="method-price">$5/1M XP</span>
+                            <button type="button" class="add-cart-btn" onclick="addToCart('Attack', 'Gemstone Crabs', 5)">Add to Cart</button>
+                        </div>
+                        <div class="method-item">
+                            <span class="method-name">NMZ</span>
+                            <span class="method-price">$4/1M XP</span>
+                            <button type="button" class="add-cart-btn" onclick="addToCart('Attack', 'NMZ', 4)">Add to Cart</button>
+                        </div>
+                        <div class="method-item">
+                            <span class="method-name">Other Methods</span>
+                            <span class="method-price">$6/1M XP</span>
+                            <button type="button" class="add-cart-btn" onclick="addToCart('Attack', 'Other Methods', 6)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Strength -->
+                <div class="skill-card-new">
+                    <div class="skill-header-new">
+                        <img src="icons/strength_icon.png" alt="Strength" class="skill-icon-new">
+                        <h3>Strength</h3>
+                    </div>
+                    <p class="skill-desc">Increase melee damage</p>
+                    <div class="method-list">
+                        <div class="method-item">
+                            <span class="method-name">Gemstone Crabs</span>
+                            <span class="method-price">$5/1M XP</span>
+                            <button class="add-cart-btn" onclick="addToCart('Strength', 'Gemstone Crabs', 5)">Add to Cart</button>
+                        </div>
+                        <div class="method-item">
+                            <span class="method-name">NMZ</span>
+                            <span class="method-price">$4/1M XP</span>
+                            <button class="add-cart-btn" onclick="addToCart('Strength', 'NMZ', 4)">Add to Cart</button>
+                        </div>
+                        <div class="method-item">
+                            <span class="method-name">Other Methods</span>
+                            <span class="method-price">$6/1M XP</span>
+                            <button class="add-cart-btn" onclick="addToCart('Strength', 'Other Methods', 6)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Defence -->
+                <div class="skill-card-new">
+                    <div class="skill-header-new">
+                        <img src="icons/defence_icon.png" alt="Defence" class="skill-icon-new">
+                        <h3>Defence</h3>
+                    </div>
+                    <p class="skill-desc">Wear better armor</p>
+                    <div class="method-list">
+                        <div class="method-item">
+                            <span class="method-name">Gemstone Crabs</span>
+                            <span class="method-price">$5/1M XP</span>
+                            <button class="add-cart-btn" onclick="addToCart('Defence', 'Gemstone Crabs', 5)">Add to Cart</button>
+                        </div>
+                        <div class="method-item">
+                            <span class="method-name">NMZ</span>
+                            <span class="method-price">$4/1M XP</span>
+                            <button class="add-cart-btn" onclick="addToCart('Defence', 'NMZ', 4)">Add to Cart</button>
+                        </div>
+                        <div class="method-item">
+                            <span class="method-name">Other Methods</span>
+                            <span class="method-price">$6/1M XP</span>
+                            <button class="add-cart-btn" onclick="addToCart('Defence', 'Other Methods', 6)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ranged -->
+                <div class="skill-card-new">
+                    <div class="skill-header-new">
+                        <img src="icons/ranged_icon.png" alt="Ranged" class="skill-icon-new">
+                        <h3>Ranged</h3>
+                    </div>
+                    <p class="skill-desc">Distance combat mastery</p>
+                    <div class="method-list">
+                        <div class="method-item">
+                            <span class="method-name">Gemstone Crabs</span>
+                            <span class="method-price">$5/1M XP</span>
+                            <button class="add-cart-btn" onclick="addToCart('Ranged', 'Gemstone Crabs', 5)">Add to Cart</button>
+                        </div>
+                        <div class="method-item">
+                            <span class="method-name">NMZ</span>
+                            <span class="method-price">$4/1M XP</span>
+                            <button class="add-cart-btn" onclick="addToCart('Ranged', 'NMZ', 4)">Add to Cart</button>
+                        </div>
+                        <div class="method-item">
+                            <span class="method-name">Caves</span>
+                            <span class="method-price">$3/1M XP</span>
+                            <button class="add-cart-btn" onclick="addToCart('Ranged', 'Caves', 3)">Add to Cart</button>
+                        </div>
+                        <div class="method-item">
+                            <span class="method-name">Other Methods</span>
+                            <span class="method-price">$6/1M XP</span>
+                            <button class="add-cart-btn" onclick="addToCart('Ranged', 'Other Methods', 6)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Prayer -->
+                <div class="skill-card-new">
+                    <div class="skill-header-new">
+                        <img src="icons/prayer_icon.png" alt="Prayer" class="skill-icon-new">
+                        <h3>Prayer</h3>
+                    </div>
+                    <p class="skill-desc">Unlock powerful prayers</p>
+                    <div class="method-list">
+                        <div class="method-item">
+                            <span class="method-name">Altar (PoH)</span>
+                            <span class="method-price">$3.50/1M XP</span>
+                            <button class="add-cart-btn" onclick="addToCart('Prayer', 'Altar (PoH)', 3.50)">Add to Cart</button>
+                        </div>
+                        <div class="method-item">
+                            <span class="method-name">Wildy Altar</span>
+                            <span class="method-price">$3/1M XP</span>
+                            <button class="add-cart-btn" onclick="addToCart('Prayer', 'Wildy Altar', 3)">Add to Cart</button>
+                        </div>
+                        <div class="method-item">
+                            <span class="method-name">Altar Kourend</span>
+                            <span class="method-price">$4/1M XP</span>
+                            <button class="add-cart-btn" onclick="addToCart('Prayer', 'Altar Kourend', 4)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Magic -->
+                <div class="skill-card-new">
+                    <div class="skill-header-new">
+                        <img src="icons/magic_icon.png" alt="Magic" class="skill-icon-new">
+                        <h3>Magic</h3>
+                    </div>
+                    <p class="skill-desc">Cast powerful spells</p>
+                    <div class="method-list">
+                        <div class="method-item">
+                            <span class="method-name">Gemstone Crabs</span>
+                            <span class="method-price">$5/1M XP</span>
+                            <button class="add-cart-btn" onclick="addToCart('Magic', 'Gemstone Crabs', 5)">Add to Cart</button>
+                        </div>
+                        <div class="method-item">
+                            <span class="method-name">NMZ</span>
+                            <span class="method-price">$4/1M XP</span>
+                            <button class="add-cart-btn" onclick="addToCart('Magic', 'NMZ', 4)">Add to Cart</button>
+                        </div>
+                        <div class="method-item">
+                            <span class="method-name">Caves</span>
+                            <span class="method-price">$3/1M XP</span>
+                            <button class="add-cart-btn" onclick="addToCart('Magic', 'Caves', 3)">Add to Cart</button>
+                        </div>
+                        <div class="method-item">
+                            <span class="method-name">Other Methods</span>
+                            <span class="method-price">$6/1M XP</span>
+                            <button class="add-cart-btn" onclick="addToCart('Magic', 'Other Methods', 6)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hitpoints -->
+                <div class="skill-card-new">
+                    <div class="skill-header-new">
+                        <img src="icons/hitpoints_icon.png" alt="Hitpoints" class="skill-icon-new">
+                        <h3>Hitpoints</h3>
+                    </div>
+                    <p class="skill-desc">Increase health points</p>
+                    <div class="method-list">
+                        <div class="method-item">
+                            <span class="method-name">Gemstone Crabs</span>
+                            <span class="method-price">$8/1M XP</span>
+                            <button class="add-cart-btn" onclick="addToCart('Hitpoints', 'Gemstone Crabs', 8)">Add to Cart</button>
+                        </div>
+                        <div class="method-item">
+                            <span class="method-name">Caves</span>
+                            <span class="method-price">$7/1M XP</span>
+                            <button class="add-cart-btn" onclick="addToCart('Hitpoints', 'Caves', 7)">Add to Cart</button>
+                        </div>
+                        <div class="method-item">
+                            <span class="method-name">Other Methods</span>
+                            <span class="method-price">$9/1M XP</span>
+                            <button class="add-cart-btn" onclick="addToCart('Hitpoints', 'Other Methods', 9)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Production Skills -->
+    <section class="section section-dark" data-category="production">
+        <div class="container">
+            <h2 class="section-title">🔨 Production Skills</h2>
+            <div class="skills-grid">
+                <!-- Runecrafting -->
+                <div class="skill-card-new">
+                    <div class="skill-header-new">
+                        <img src="icons/runecrafting_icon.png" alt="Runecrafting" class="skill-icon-new">
+                        <h3>Runecrafting</h3>
+                    </div>
+                    <p class="skill-desc">Craft magical runes</p>
+                    <div class="method-list">
+                        <div class="method-item">
+                            <span class="method-name">GOTR</span>
+                            <span class="method-price">$22/1M XP</span>
+                            <button class="add-cart-btn" onclick="addToCart('Runecrafting', 'GOTR', 22)">Add to Cart</button>
+                        </div>
+                        <div class="method-item">
+                            <span class="method-name">Blood Runes</span>
+                            <span class="method-price">$25/1M XP</span>
+                            <button class="add-cart-btn" onclick="addToCart('Runecrafting', 'Blood Runes', 25)">Add to Cart</button>
+                        </div>
+                        <div class="method-item">
+                            <span class="method-name">Other Methods</span>
+                            <span class="method-price">$30/1M XP</span>
+                            <button class="add-cart-btn" onclick="addToCart('Runecrafting', 'Other Methods', 30)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Construction -->
+                <div class="skill-card-new">
+                    <div class="skill-header-new">
+                        <img src="icons/construction_icon.png" alt="Construction" class="skill-icon-new">
+                        <h3>Construction</h3>
+                    </div>
+                    <p class="skill-desc">Build your dream house</p>
+                    <div class="method-list">
+                        <div class="method-item">
+                            <span class="method-name">Oak Planks</span>
+                            <span class="method-price">$5/1M XP</span>
+                            <button class="add-cart-btn" onclick="addToCart('Construction', 'Oak Planks', 5)">Add to Cart</button>
+                        </div>
+                        <div class="method-item">
+                            <span class="method-name">Mahogany Planks</span>
+                            <span class="method-price">$4/1M XP</span>
+                            <button class="add-cart-btn" onclick="addToCart('Construction', 'Mahogany Planks', 4)">Add to Cart</button>
+                        </div>
+                        <div class="method-item">
+                            <span class="method-name">Mahogany Hommies</span>
+                            <span class="method-price">$6/1M XP</span>
+                            <button class="add-cart-btn" onclick="addToCart('Construction', 'Mahogany Hommies', 6)">Add to Cart</button>
+                        </div>
+                        <div class="method-item">
+                            <span class="method-name">Ironman (with supplies)</span>
+                            <span class="method-price">$8/1M XP</span>
+                            <button class="add-cart-btn" onclick="addToCart('Construction', 'Ironman (with supplies)', 8)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Continue with remaining skills in next message due to length -->
+<!-- Support Skills -->
+<section class="section" data-category="support">
+    <div class="container">
+        <h2 class="section-title">🎯 Support Skills</h2>
+        <div class="skills-grid">
+            <!-- Agility -->
+            <div class="skill-card-new">
+                <div class="skill-header-new">
+                    <img src="icons/agility_icon.png" alt="Agility" class="skill-icon-new">
+                    <h3>Agility</h3>
+                </div>
+                <p class="skill-desc">Restore run energy faster</p>
+                <div class="method-list">
+                    <div class="method-item">
+                        <span class="method-name">Normal</span>
+                        <span class="method-price">$20/1M XP</span>
+                        <button class="add-cart-btn" onclick="addToCart('Agility', 'Normal', 20)">Add to Cart</button>
+                    </div>
+                    <div class="method-item">
+                        <span class="method-name">Hallowed Sepulchre</span>
+                        <span class="method-price">$22/1M XP</span>
+                        <button class="add-cart-btn" onclick="addToCart('Agility', 'Hallowed Sepulchre', 22)">Add to Cart</button>
+                    </div>
+                    <div class="method-item">
+                        <span class="method-name">Wilderness</span>
+                        <span class="method-price">$25/1M XP</span>
+                        <button class="add-cart-btn" onclick="addToCart('Agility', 'Wilderness', 25)">Add to Cart</button>
+                    </div>
+                    <div class="method-item">
+                        <span class="method-name">Graceful Set</span>
+                        <span class="method-price">$10</span>
+                        <button class="add-cart-btn" onclick="addToCart('Agility', 'Graceful Set', 10)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Herblore -->
+            <div class="skill-card-new">
+                <div class="skill-header-new">
+                    <img src="icons/herblore_icon.png" alt="Herblore" class="skill-icon-new">
+                    <h3>Herblore</h3>
+                </div>
+                <p class="skill-desc">Create potions and poisons</p>
+                <div class="method-list">
+                    <div class="method-item">
+                        <span class="method-name">Normal</span>
+                        <span class="method-price">$5/1M XP</span>
+                        <button class="add-cart-btn" onclick="addToCart('Herblore', 'Normal', 5)">Add to Cart</button>
+                    </div>
+                    <div class="method-item">
+                        <span class="method-name">Ironman</span>
+                        <span class="method-price">$12/1M XP</span>
+                        <button class="add-cart-btn" onclick="addToCart('Herblore', 'Ironman', 12)">Add to Cart</button>
+                    </div>
+                    <div class="method-item">
+                        <span class="method-name">Mastering Mixology</span>
+                        <span class="method-price">$6/1M XP</span>
+                        <button class="add-cart-btn" onclick="addToCart('Herblore', 'Mastering Mixology', 6)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Thieving -->
+            <div class="skill-card-new">
+                <div class="skill-header-new">
+                    <img src="icons/thieving_icon.png" alt="Thieving" class="skill-icon-new">
+                    <h3>Thieving</h3>
+                </div>
+                <p class="skill-desc">Steal from NPCs and chests</p>
+                <div class="method-list">
+                    <div class="method-item">
+                        <span class="method-name">Normal</span>
+                        <span class="method-price">$8/1M XP</span>
+                        <button class="add-cart-btn" onclick="addToCart('Thieving', 'Normal', 8)">Add to Cart</button>
+                    </div>
+                    <div class="method-item">
+                        <span class="method-name">Master Farmer</span>
+                        <span class="method-price">$10/1M XP</span>
+                        <button class="add-cart-btn" onclick="addToCart('Thieving', 'Master Farmer', 10)">Add to Cart</button>
+                    </div>
+                    <div class="method-item">
+                        <span class="method-name">Ardougne Knights</span>
+                        <span class="method-price">$9/1M XP</span>
+                        <button class="add-cart-btn" onclick="addToCart('Thieving', 'Ardougne Knights', 9)">Add to Cart</button>
+                    </div>
+                    <div class="method-item">
+                        <span class="method-name">Elves</span>
+                        <span class="method-price">$10/1M XP</span>
+                        <button class="add-cart-btn" onclick="addToCart('Thieving', 'Elves', 10)">Add to Cart</button>
+                    </div>
+                    <div class="method-item">
+                        <span class="method-name">Rogue's Set</span>
+                        <span class="method-price">$8</span>
+                        <button class="add-cart-btn" onclick="addToCart('Thieving', 'Rogues Set', 8)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Crafting -->
+            <div class="skill-card-new">
+                <div class="skill-header-new">
+                    <img src="icons/crafting_icon.png" alt="Crafting" class="skill-icon-new">
+                    <h3>Crafting</h3>
+                </div>
+                <p class="skill-desc">Create jewelry and armor</p>
+                <div class="method-list">
+                    <div class="method-item">
+                        <span class="method-name">Normal</span>
+                        <span class="method-price">$6/1M XP</span>
+                        <button class="add-cart-btn" onclick="addToCart('Crafting', 'Normal', 6)">Add to Cart</button>
+                    </div>
+                    <div class="method-item">
+                        <span class="method-name">Ironman (no supplies)</span>
+                        <span class="method-price">$11/1M XP</span>
+                        <button class="add-cart-btn" onclick="addToCart('Crafting', 'Ironman (no supplies)', 11)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fletching -->
+            <div class="skill-card-new">
+                <div class="skill-header-new">
+                    <img src="icons/fletching_icon.png" alt="Fletching" class="skill-icon-new">
+                    <h3>Fletching</h3>
+                </div>
+                <p class="skill-desc">Create bows and arrows</p>
+                <div class="method-list">
+                    <div class="method-item">
+                        <span class="method-name">Normal</span>
+                        <span class="method-price">$4/1M XP</span>
+                        <button class="add-cart-btn" onclick="addToCart('Fletching', 'Normal', 4)">Add to Cart</button>
+                    </div>
+                    <div class="method-item">
+                        <span class="method-name">Ironman</span>
+                        <span class="method-price">$6/1M XP</span>
+                        <button class="add-cart-btn" onclick="addToCart('Fletching', 'Ironman', 6)">Add to Cart</button>
+                    </div>
+                    <div class="method-item">
+                        <span class="method-name">Winter</span>
+                        <span class="method-price">$7/1M XP</span>
+                        <button class="add-cart-btn" onclick="addToCart('Fletching', 'Winter', 7)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slayer -->
+            <div class="skill-card-new">
+                <div class="skill-header-new">
+                    <img src="icons/slayer_icon.png" alt="Slayer" class="skill-icon-new">
+                    <h3>Slayer</h3>
+                </div>
+                <p class="skill-desc">Kill assigned monsters</p>
+                <div class="method-list">
+                    <div class="method-item">
+                        <span class="method-name">Normal</span>
+                        <span class="method-price">$15/1M XP</span>
+                        <button class="add-cart-btn" onclick="addToCart('Slayer', 'Normal', 15)">Add to Cart</button>
+                    </div>
+                    <div class="method-item">
+                        <span class="method-name">Med Combat</span>
+                        <span class="method-price">$20/1M XP</span>
+                        <button class="add-cart-btn" onclick="addToCart('Slayer', 'Med Combat', 20)">Add to Cart</button>
+                    </div>
+                    <div class="method-item">
+                        <span class="method-name">Low Combat</span>
+                        <span class="method-price">$25/1M XP</span>
+                        <button class="add-cart-btn" onclick="addToCart('Slayer', 'Low Combat', 25)">Add to Cart</button>
+                    </div>
+                </div>
+                <p class="small-note">*All prices include Cannon*</p>
+            </div>
+
+            <!-- Hunter -->
+            <div class="skill-card-new">
+                <div class="skill-header-new">
+                    <img src="icons/hunter_icon.png" alt="Hunter" class="skill-icon-new">
+                    <h3>Hunter</h3>
+                </div>
+                <p class="skill-desc">Track and catch creatures</p>
+                <div class="method-list">
+                    <div class="method-item">
+                        <span class="method-name">Normal</span>
+                        <span class="method-price">$5/1M XP</span>
+                        <button class="add-cart-btn" onclick="addToCart('Hunter', 'Normal', 5)">Add to Cart</button>
+                    </div>
+                    <div class="method-item">
+                        <span class="method-name">Rumours</span>
+                        <span class="method-price">$9/1M XP</span>
+                        <button class="add-cart-btn" onclick="addToCart('Hunter', 'Rumours', 9)">Add to Cart</button>
+                    </div>
+                    <div class="method-item">
+                        <span class="method-name">Chins</span>
+                        <span class="method-price">$6/1M XP</span>
+                        <button class="add-cart-btn" onclick="addToCart('Hunter', 'Chins', 6)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Gathering Skills -->
+<section class="section section-dark" data-category="gathering">
+    <div class="container">
+        <h2 class="section-title">🪓 Gathering Skills</h2>
+        <div class="skills-grid">
+            <!-- Mining -->
+            <div class="skill-card-new">
+                <div class="skill-header-new">
+                    <img src="icons/mining_icon.png" alt="Mining" class="skill-icon-new">
+                    <h3>Mining</h3>
+                </div>
+                <p class="skill-desc">Extract ores from rocks</p>
+                <div class="method-list">
+                    <div class="method-item">
+                        <span class="method-name">Motherlode</span>
+                        <span class="method-price">$8/1M XP</span>
+                        <button class="add-cart-btn" onclick="addToCart('Mining', 'Motherlode', 8)">Add to Cart</button>
+                    </div>
+                    <div class="method-item">
+                        <span class="method-name">Power Iron</span>
+                        <span class="method-price">$9/1M XP</span>
+                        <button class="add-cart-btn" onclick="addToCart('Mining', 'Power Iron', 9)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Smithing -->
+            <div class="skill-card-new">
+                <div class="skill-header-new">
+                    <img src="icons/smithing_icon.png" alt="Smithing" class="skill-icon-new">
+                    <h3>Smithing</h3>
+                </div>
+                <p class="skill-desc">Forge weapons and armor</p>
+                <div class="method-list">
+                    <div class="method-item">
+                        <span class="method-name">Platebodys</span>
+                        <span class="method-price">$7/1M XP</span>
+                        <button class="add-cart-btn" onclick="addToCart('Smithing', 'Platebodys', 7)">Add to Cart</button>
+                    </div>
+                    <div class="method-item">
+                        <span class="method-name">Gold Ore</span>
+                        <span class="method-price">$6/1M XP</span>
+                        <button class="add-cart-btn" onclick="addToCart('Smithing', 'Gold Ore', 6)">Add to Cart</button>
+                    </div>
+                    <div class="method-item">
+                        <span class="method-name">Giants' Foundry</span>
+                        <span class="method-price">$9/1M XP</span>
+                        <button class="add-cart-btn" onclick="addToCart('Smithing', 'Giants Foundry', 9)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fishing -->
+            <div class="skill-card-new">
+                <div class="skill-header-new">
+                    <img src="icons/fishing_icon.png" alt="Fishing" class="skill-icon-new">
+                    <h3>Fishing</h3>
+                </div>
+                <p class="skill-desc">Catch fish for food</p>
+                <div class="method-list">
+                    <div class="method-item">
+                        <span class="method-name">Ironman</span>
+                        <span class="method-price">$8/1M XP</span>
+                        <button class="add-cart-btn" onclick="addToCart('Fishing', 'Ironman', 8)">Add to Cart</button>
+                    </div>
+                    <div class="method-item">
+                        <span class="method-name">Barbarian</span>
+                        <span class="method-price">$7/1M XP</span>
+                        <button class="add-cart-btn" onclick="addToCart('Fishing', 'Barbarian', 7)">Add to Cart</button>
+                    </div>
+                    <div class="method-item">
+                        <span class="method-name">Tempoross</span>
+                        <span class="method-price">$0.021 per point</span>
+                        <button class="add-cart-btn" onclick="addToCart('Fishing', 'Tempoross', 0.021)">Add to Cart</button>
+                    </div>
+                    <div class="method-item">
+                        <span class="method-name">Full Angler</span>
+                        <span class="method-price">$8</span>
+                        <button class="add-cart-btn" onclick="addToCart('Fishing', 'Full Angler', 8)">Add to Cart</button>
+                    </div>
+                    <div class="method-item">
+                        <span class="method-name">Piece Angler</span>
+                        <span class="method-price">$2</span>
+                        <button class="add-cart-btn" onclick="addToCart('Fishing', 'Piece Angler', 2)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cooking -->
+            <div class="skill-card-new">
+                <div class="skill-header-new">
+                    <img src="icons/cooking_icon.png" alt="Cooking" class="skill-icon-new">
+                    <h3>Cooking</h3>
+                </div>
+                <p class="skill-desc">Prepare delicious food</p>
+                <div class="method-list">
+                    <div class="method-item">
+                        <span class="method-name">Normal</span>
+                        <span class="method-price">$3/1M XP</span>
+                        <button class="add-cart-btn" onclick="addToCart('Cooking', 'Normal', 3)">Add to Cart</button>
+                    </div>
+                    <div class="method-item">
+                        <span class="method-name">Wines</span>
+                        <span class="method-price">$2/1M XP</span>
+                        <button class="add-cart-btn" onclick="addToCart('Cooking', 'Wines', 2)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Firemaking -->
+            <div class="skill-card-new">
+                <div class="skill-header-new">
+                    <img src="icons/firemaking_icon.png" alt="Firemaking" class="skill-icon-new">
+                    <h3>Firemaking</h3>
+                </div>
+                <p class="skill-desc">Light logs on fire</p>
+                <div class="method-list">
+                    <div class="method-item">
+                        <span class="method-name">Normal</span>
+                        <span class="method-price">$5/1M XP</span>
+                        <button class="add-cart-btn" onclick="addToCart('Firemaking', 'Normal', 5)">Add to Cart</button>
+                    </div>
+                    <div class="method-item">
+                        <span class="method-name">Wintertodt</span>
+                        <span class="method-price">$3/1M XP</span>
+                        <button class="add-cart-btn" onclick="addToCart('Firemaking', 'Wintertodt', 3)">Add to Cart</button>
+                    </div>
+                    <div class="method-item">
+                        <span class="method-name">Wintertodt Crate</span>
+                        <span class="method-price">$0.12 each</span>
+                        <button class="add-cart-btn" onclick="addToCart('Firemaking', 'Wintertodt Crate', 0.12)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Woodcutting -->
+            <div class="skill-card-new">
+                <div class="skill-header-new">
+                    <img src="icons/woodcutting_icon.png" alt="Woodcutting" class="skill-icon-new">
+                    <h3>Woodcutting</h3>
+                </div>
+                <p class="skill-desc">Chop trees for logs</p>
+                <div class="method-list">
+                    <div class="method-item">
+                        <span class="method-name">Normal</span>
+                        <span class="method-price">$6/1M XP</span>
+                        <button class="add-cart-btn" onclick="addToCart('Woodcutting', 'Normal', 6)">Add to Cart</button>
+                    </div>
+                    <div class="method-item">
+                        <span class="method-name">Ironman Bank Logs</span>
+                        <span class="method-price">$8/1M XP</span>
+                        <button class="add-cart-btn" onclick="addToCart('Woodcutting', 'Ironman Bank Logs', 8)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Farming -->
+            <div class="skill-card-new">
+                <div class="skill-header-new">
+                    <img src="icons/farming_icon.png" alt="Farming" class="skill-icon-new">
+                    <h3>Farming</h3>
+                </div>
+                <p class="skill-desc">Grow crops and herbs</p>
+                <div class="method-list">
+                    <div class="method-item">
+                        <span class="method-name">Tithe Farm</span>
+                        <span class="method-price">$6/1M XP</span>
+                        <button class="add-cart-btn" onclick="addToCart('Farming', 'Tithe Farm', 6)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sailing (NEW!) -->
+            <div class="skill-card-new">
+                <div class="skill-header-new">
+                    <img src="icons/sailing_icon.png" alt="Sailing" class="skill-icon-new">
+                    <h3>Sailing</h3>
+                </div>
+                <p class="skill-desc">Navigate the seas</p>
+                <div class="method-list">
+                    <div class="method-item">
+                        <span class="method-name">AFK Methods</span>
+                        <span class="method-price">$15.4/1M XP</span>
+                        <button class="add-cart-btn" onclick="addToCart('Sailing', 'AFK Methods', 15.4)">Add to Cart</button>
+                    </div>
+                    <div class="method-item">
+                        <span class="method-name">Ports</span>
+                        <span class="method-price">$17/1M XP</span>
+                        <button class="add-cart-btn" onclick="addToCart('Sailing', 'Ports', 17)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <div class="logo-icon">🐉</div>
+                <span class="logo-text">DRAG0NSERVICES</span>
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="skills.html">Skills</a>
+                <a href="calculator.html">Calculator</a>
+                <a href="guides.html">Guides</a>
+                <a href="quest-prices.html">Quest Prices</a>
+            </div>
+            <p class="footer-disclaimer">© 2024 Drag0nservices. All rights reserved. Old School RuneScape™ is a trademark of Jagex Ltd. We are not affiliated with Jagex.</p>
+        </div>
+    </div>
+</footer>
+            </div>
+        </div>
+    </section>
+<!-- Shopping Cart Sidebar -->
+<div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+        <h2>🛒 Shopping Cart</h2>
+        <button class="close-cart" onclick="toggleCart()">✕</button>
+    </div>
+    
+    <div class="cart-items" id="cartItems">
+        <p class="empty-cart">Your cart is empty</p>
+    </div>
+    
+    <div class="cart-footer">
+        <div class="cart-total">
+            <span>Total:</span>
+            <span id="cartTotal">$0</span>
+        </div>
+        <button class="checkout-btn" onclick="checkout()">
+            Proceed to Discord
+        </button>
+    </div>
+</div>
+
+<!-- Cart Overlay -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <script src="script.js"></script>
+    <script src="cart.js"></script>
+</body>
+</html>

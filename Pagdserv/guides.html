@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guides - Drag0nservices</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <a class="skip-link" href="#mainContent">Skip to content</a>
+    <!-- Background particles -->
+    <div class="particles" id="particles"></div>
+
+    <div id="siteHeader"></div> <!-- injected header will be loaded here via loadHeader() in script.js -->
+
+    <main id="mainContent" class="site-main">
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <h1 class="page-title">📚 OSRS Guides & Resources</h1>
+            <p class="page-subtitle">Comprehensive guides for training, questing, and making gold</p>
+        </div>
+    </section>
+
+    <!-- Training Guides -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">⚔️ Skill Training Guides</h2>
+            <div class="guides-grid">
+                <div class="guide-card beginner">
+                    <div class="guide-badge">COMBAT</div>
+                    <div class="guide-icon">⚔️</div>
+                    <h3>Combat Training Guide</h3>
+                    <p>Comprehensive guide for training Attack, Strength, and Defence efficiently</p>
+                    <ul class="guide-features">
+                        <li>✓ Best training spots by level</li>
+                        <li>✓ Optimal gear progression</li>
+                        <li>✓ AFK vs active methods</li>
+                        <li>✓ Cost efficient training</li>
+                    </ul>
+                    <button type="button" class="guide-btn" onclick="showGuideInfo('Combat Training')">Read Guide</button>
+                </div>
+                
+                <div class="guide-card intermediate">
+                    <div class="guide-badge">RANGED</div>
+                    <div class="guide-icon">🏹</div>
+                    <h3>Ranged Training Guide</h3>
+                    <p>Level up your Ranged skill from 1 to 99 with the best methods</p>
+                    <ul class="guide-features">
+                        <li>✓ Chinning locations</li>
+                        <li>✓ Cannon training spots</li>
+                        <li>✓ Profitable training methods</li>
+                        <li>✓ Equipment recommendations</li>
+                    </ul>
+                    <button class="guide-btn" onclick="showGuideInfo('Ranged Training')">Read Guide</button>
+                </div>
+                
+                <div class="guide-card advanced">
+                    <div class="guide-badge">MAGIC</div>
+                    <div class="guide-icon">🔮</div>
+                    <h3>Magic Training Guide</h3>
+                    <p>Efficient Magic training methods and spell unlocks</p>
+                    <ul class="guide-features">
+                        <li>✓ Alching guide</li>
+                        <li>✓ Bursting/Barrage spots</li>
+                        <li>✓ Profitable magic training</li>
+                        <li>✓ Spell unlock requirements</li>
+                    </ul>
+                    <button class="guide-btn" onclick="showGuideInfo('Magic Training')">Read Guide</button>
+                </div>
+
+                <div class="guide-card beginner">
+                    <div class="guide-badge">GATHERING</div>
+                    <div class="guide-icon">🪓</div>
+                    <h3>Gathering Skills Guide</h3>
+                    <p>Woodcutting, Mining, Fishing - everything you need to know</p>
+                    <ul class="guide-features">
+                        <li>✓ Best locations per level</li>
+                        <li>✓ Profit vs XP rates</li>
+                        <li>✓ Tool upgrades</li>
+                        <li>✓ AFK spots</li>
+                    </ul>
+                    <button class="guide-btn" onclick="showGuideInfo('Gathering Skills')">Read Guide</button>
+                </div>
+
+                <div class="guide-card intermediate">
+                    <div class="guide-badge">PRODUCTION</div>
+                    <div class="guide-icon">🔨</div>
+                    <h3>Production Skills Guide</h3>
+                    <p>Crafting, Smithing, Cooking and more production skills</p>
+                    <ul class="guide-features">
+                        <li>✓ Fast XP methods</li>
+                        <li>✓ Profit making methods</li>
+                        <li>✓ Quest requirements</li>
+                        <li>✓ Useful unlocks</li>
+                    </ul>
+                    <button class="guide-btn" onclick="showGuideInfo('Production Skills')">Read Guide</button>
+                </div>
+
+                <div class="guide-card advanced">
+                    <div class="guide-badge">PRAYER</div>
+                    <div class="guide-icon">✨</div>
+                    <h3>Prayer Training Guide</h3>
+                    <p>Level Prayer efficiently and unlock powerful prayers</p>
+                    <ul class="guide-features">
+                        <li>✓ Gilded altar training</li>
+                        <li>✓ Ensouled heads</li>
+                        <li>✓ Cost per level</li>
+                        <li>✓ Important prayer unlocks</li>
+                    </ul>
+                    <button class="guide-btn" onclick="showGuideInfo('Prayer Training')">Read Guide</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Money Making Guides -->
+    <section class="section section-dark">
+        <div class="container">
+            <h2 class="section-title">💰 Money Making Guides</h2>
+            <div class="guides-grid">
+                <div class="guide-card beginner">
+                    <div class="guide-badge">LOW LEVEL</div>
+                    <div class="guide-icon">💰</div>
+                    <h3>Early Game Money Making</h3>
+                    <p>Best methods to make gold for low-level players</p>
+                    <ul class="guide-features">
+                        <li>✓ F2P money making</li>
+                        <li>✓ Low requirement methods</li>
+                        <li>✓ 500K-2M GP/hour</li>
+                        <li>✓ Beginner friendly</li>
+                    </ul>
+                    <button class="guide-btn" onclick="showGuideInfo('Early Game Money')">Read Guide</button>
+                </div>
+
+                <div class="guide-card intermediate">
+                    <div class="guide-badge">MID LEVEL</div>
+                    <div class="guide-icon">💎</div>
+                    <h3>Mid Game Money Making</h3>
+                    <p>Profitable methods for mid-level accounts</p>
+                    <ul class="guide-features">
+                        <li>✓ Bossing for profit</li>
+                        <li>✓ Skilling for gold</li>
+                        <li>✓ 2M-5M GP/hour</li>
+                        <li>✓ Medium requirements</li>
+                    </ul>
+                    <button class="guide-btn" onclick="showGuideInfo('Mid Game Money')">Read Guide</button>
+                </div>
+
+                <div class="guide-card advanced">
+                    <div class="guide-badge">HIGH LEVEL</div>
+                    <div class="guide-icon">👑</div>
+                    <h3>End Game Money Making</h3>
+                    <p>Maximum profit methods for high-level players</p>
+                    <ul class="guide-features">
+                        <li>✓ High-tier bossing</li>
+                        <li>✓ Raids (CoX, ToB, ToA)</li>
+                        <li>✓ 5M-15M+ GP/hour</li>
+                        <li>✓ High requirements</li>
+                    </ul>
+                    <button class="guide-btn" onclick="showGuideInfo('End Game Money')">Read Guide</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quest Guides -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">📜 Quest Guides by Category</h2>
+            <div class="guides-grid">
+                <div class="guide-card beginner">
+                    <div class="guide-badge">NOVICE</div>
+                    <div class="guide-icon">🎯</div>
+                    <h3>Novice Quest Guides</h3>
+                    <p>Easy quests perfect for new players</p>
+                    <ul class="guide-features">
+                        <li>✓ Cook's Assistant</li>
+                        <li>✓ Sheep Shearer</li>
+                        <li>✓ Romeo & Juliet</li>
+                        <li>✓ 20+ novice quests</li>
+                    </ul>
+                    <a href="quest-prices.html" class="guide-btn">View All Quests</a>
+                </div>
+
+                <div class="guide-card intermediate">
+                    <div class="guide-badge">INTERMEDIATE</div>
+                    <div class="guide-icon">⚡</div>
+                    <h3>Intermediate Quest Guides</h3>
+                    <p>Quests with moderate difficulty and requirements</p>
+                    <ul class="guide-features">
+                        <li>✓ Monkey Madness I</li>
+                        <li>✓ Horror from the Deep</li>
+                        <li>✓ Fairy Tale Part 2</li>
+                        <li>✓ 30+ intermediate quests</li>
+                    </ul>
+                    <a href="quest-prices.html" class="guide-btn">View All Quests</a>
+                </div>
+
+                <div class="guide-card advanced">
+                    <div class="guide-badge">MASTER</div>
+                    <div class="guide-icon">🏆</div>
+                    <h3>Master & Grandmaster Quests</h3>
+                    <p>Challenging quests with the best rewards</p>
+                    <ul class="guide-features">
+                        <li>✓ Recipe for Disaster</li>
+                        <li>✓ Dragon Slayer II</li>
+                        <li>✓ Monkey Madness II</li>
+                        <li>✓ 15+ master quests</li>
+                    </ul>
+                    <a href="quest-prices.html" class="guide-btn">View All Quests</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Account Building Guides -->
+    <section class="section section-dark">
+        <div class="container">
+            <h2 class="section-title">🎮 Account Building Guides</h2>
+            <div class="guides-grid">
+                <div class="guide-card beginner">
+                    <div class="guide-badge">MAIN</div>
+                    <div class="guide-icon">🎯</div>
+                    <h3>Main Account Guide</h3>
+                    <p>Complete roadmap for building a main account</p>
+                    <ul class="guide-features">
+                        <li>✓ Quest order guide</li>
+                        <li>✓ Skill progression</li>
+                        <li>✓ Gear upgrades</li>
+                        <li>✓ Long-term goals</li>
+                    </ul>
+                    <button class="guide-btn" onclick="showGuideInfo('Main Account')">Read Guide</button>
+                </div>
+
+                <div class="guide-card intermediate">
+                    <div class="guide-badge">PURE</div>
+                    <div class="guide-icon">⚔️</div>
+                    <h3>Pure Account Guide</h3>
+                    <p>Build optimal PvP pure accounts</p>
+                    <ul class="guide-features">
+                        <li>✓ 1 Def pure builds</li>
+                        <li>✓ Quest restrictions</li>
+                        <li>✓ Combat calculators</li>
+                        <li>✓ PvP gear setup</li>
+                    </ul>
+                    <button class="guide-btn" onclick="showGuideInfo('Pure Account')">Read Guide</button>
+                </div>
+
+                <div class="guide-card advanced">
+                    <div class="guide-badge">IRONMAN</div>
+                    <div class="guide-icon">🛡️</div>
+                    <h3>Ironman Guide</h3>
+                    <p>Self-sufficient account building strategies</p>
+                    <ul class="guide-features">
+                        <li>✓ Early game tips</li>
+                        <li>✓ Efficient progression</li>
+                        <li>✓ Gear unlocks</li>
+                        <li>✓ Bossing progression</li>
+                    </ul>
+                    <button class="guide-btn" onclick="showGuideInfo('Ironman')">Read Guide</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="logo-icon">🐉</div>
+                    <span class="logo-text">DRAG0NSERVICES</span>
+                </div>
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="skills.html">Skills</a>
+                    <a href="calculator.html">Calculator</a>
+                    <a href="guides.html">Guides</a>
+                    <a href="quest-prices.html">Quest Prices</a>
+                </div>
+                <p class="footer-disclaimer">© 2024 Drag0nservices. All rights reserved. Old School RuneScape™ is a trademark of Jagex Ltd. We are not affiliated with Jagex.</p>
+            </div>
+        </div>
+    </footer>
+</main>
+<!-- Shopping Cart Sidebar -->
+<div class="cart-sidebar" id="cartSidebar" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Shopping cart">
+    <div class="cart-header">
+        <h2>🛒 Shopping Cart</h2>
+        <button class="close-cart" onclick="toggleCart()" aria-label="Close cart">✕</button>
+    </div>
+    
+    <div class="cart-items" id="cartItems">
+        <p class="empty-cart">Your cart is empty</p>
+    </div>
+    
+    <div class="cart-footer">
+        <div class="cart-total">
+            <span>Total:</span>
+            <span id="cartTotal">$0</span>
+        </div>
+        <button class="checkout-btn" onclick="checkout()" aria-label="Proceed to Discord checkout">
+            Proceed to Discord
+        </button>
+    </div>
+</div>
+
+<!-- Cart Overlay -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()" aria-hidden="true"></div>
+    <script src="script.js"></script>
+    <script>
+        function showGuideInfo(guideName) {
+            alert(`📖 ${guideName}\n\nThis comprehensive guide is available in our Discord server!\n\nJoin our Discord to access:\n✅ Detailed written guides\n✅ Video tutorials\n✅ Community tips\n✅ Live support`);
+        }
+    </script>
+</body>
+</html>

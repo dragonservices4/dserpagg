@@ -1,0 +1,55 @@
+<!-- Partial: header include. Do NOT open this file directly. Open the root pages (e.g., index.html) instead. -->
+
+<header class="header" role="banner">
+    <a href="index.html" class="logo" aria-label="Drag0nservices home">
+        <img src="icons/logo.jpg" alt="Drag0nservices Logo" class="logo-image" loading="lazy">
+        <span class="logo-text">DRAG0NSERVICES</span>
+        <span class="sr-only">Drag0nservices</span>
+    </a>
+
+    <nav id="mainNav" class="nav" role="navigation" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link">
+            <span>Home</span>
+        </a>
+        <a href="skills.html" class="nav-link">
+            <span>Skills</span>
+        </a>
+        <a href="calculator.html" class="nav-link">
+            <span>Calculator</span>
+        </a>
+        <a href="guides.html" class="nav-link">
+            <span>Guides</span>
+        </a>
+        <a href="quest-prices.html" class="nav-link">
+            <span>Quest Prices</span>
+        </a>
+        <a href="https://discord.gg/G7qbmaBC3E" class="nav-link discord-link" target="_blank" rel="noopener noreferrer">
+            <img src="icons/discord.svg" alt="" aria-hidden="true">
+            <span class="sr-only">Discord</span>
+        </a>
+    </nav>
+
+    <div class="header-actions">
+        <button class="cart-button" onclick="toggleCart()" title="View Cart" aria-label="Open cart" aria-haspopup="dialog" aria-controls="cartSidebar">
+            🛒 <span class="cart-count" id="cartCount" aria-live="polite" aria-atomic="true">0</span>
+        </button>
+
+        <button class="mobile-menu-btn" aria-label="Toggle menu" aria-controls="mainNav" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+</header>
+
+<a href="https://discord.gg/G7qbmaBC3E" class="discord-float" target="_blank" rel="noopener noreferrer" aria-label="Join Drag0nservices on Discord">
+    <img src="icons/discord.svg" alt="" aria-hidden="true">
+    <span class="sr-only">Open Discord</span>
+</a>
+
+<div id="siteModal" class="site-modal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="site-modal-content">
+    <button class="modal-close" aria-label="Close modal">✕</button>
+    <div id="siteModalBody"></div>
+  </div>
+</div>

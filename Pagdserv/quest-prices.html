@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quest Prices - Drag0nservices</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <a class="skip-link" href="#mainContent">Skip to content</a>
+    <!-- Background particles -->
+    <div class="particles" id="particles"></div>
+
+    <div id="siteHeader"></div> <!-- injected header will be loaded here via loadHeader() in script.js -->
+
+    <main id="mainContent" class="site-main">
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <h1 class="page-title">💰 Quest Service Prices</h1>
+            <p class="page-subtitle">Professional quest completion service for all OSRS quests</p>
+        </div>
+    </section>
+
+    <!-- Novice Quests -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">🎯 Novice Quests</h2>
+            <p class="text-center text-muted mb-3">
+                Quick and easy quests perfect for new players. No or minimal requirements.
+            </p>
+            
+            <div class="quest-grid">
+                <div class="quest-card" data-difficulty="easy">
+                    <div class="quest-header">
+                        <div class="quest-difficulty easy">NOVICE</div>
+                        <div class="quest-level">~5-10 mins</div>
+                    </div>
+                    <h3>🏰 Cook's Assistant</h3>
+                    <p>Help the Lumbridge Castle cook make a cake for the Duke's birthday</p>
+                    <div class="quest-rewards">
+                        <span>⏱️ 5 mins</span>
+                        <span>📊 No reqs</span>
+                    </div>
+                    <div class="quest-price">
+                        <span class="price-label">Price:</span>
+                        <span class="price-value">5M GP</span>
+                    </div>
+                    <button type="button" class="quest-btn" onclick="orderQuest('Cooks Assistant')">Order Service</button>
+                </div>
+                
+                <div class="quest-card" data-difficulty="easy">
+                    <div class="quest-header">
+                        <div class="quest-difficulty easy">NOVICE</div>
+                        <div class="quest-level">~5 mins</div>
+                    </div>
+                    <h3>🐑 Sheep Shearer</h3>
+                    <p>Help Fred the Farmer gather wool for his spinning wheel</p>
+                    <div class="quest-rewards">
+                        <span>⏱️ 5 mins</span>
+                        <span>📊 No reqs</span>
+                    </div>
+                    <div class="quest-price">
+                        <span class="price-label">Price:</span>
+                        <span class="price-value">5M GP</span>
+                    </div>
+                    <button type="button" class="quest-btn" onclick="orderQuest('Sheep Shearer')">Order Service</button>
+                </div>
+
+                <div class="quest-card" data-difficulty="easy">
+                    <div class="quest-header">
+                        <div class="quest-difficulty easy">NOVICE</div>
+                        <div class="quest-level">~10 mins</div>
+                    </div>
+                    <h3>💘 Romeo & Juliet</h3>
+                    <p>Help Romeo and Juliet overcome their family feud</p>
+                    <div class="quest-rewards">
+                        <span>⏱️ 10 mins</span>
+                        <span>📊 No reqs</span>
+                    </div>
+                    <div class="quest-price">
+                        <span class="price-label">Price:</span>
+                        <span class="price-value">8M GP</span>
+                    </div>
+                    <button type="button" class="quest-btn" onclick="orderQuest('Romeo & Juliet')">Order Service</button>
+                </div>
+
+                <div class="quest-card" data-difficulty="easy">
+                    <div class="quest-header">
+                        <div class="quest-difficulty easy">NOVICE</div>
+                        <div class="quest-level">~15 mins</div>
+                    </div>
+                    <h3>⚔️ Goblin Diplomacy</h3>
+                    <p>Help restore peace between the warring goblin tribes</p>
+                    <div class="quest-rewards">
+                        <span>⏱️ 15 mins</span>
+                        <span>📊 No reqs</span>
+                    </div>
+                    <div class="quest-price">
+                        <span class="price-label">Price:</span>
+                        <span class="price-value">10M GP</span>
+                    </div>
+                    <button class="quest-btn" onclick="orderQuest('Goblin Diplomacy')">Order Service</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Intermediate Quests -->
+    <section class="section section-dark">
+        <div class="container">
+            <h2 class="section-title">⚡ Intermediate Quests</h2>
+            <p class="text-center text-muted mb-3">
+                Moderate difficulty quests with skill and quest requirements.
+            </p>
+            
+            <div class="quest-grid">
+                <div class="quest-card" data-difficulty="medium">
+                    <div class="quest-header">
+                        <div class="quest-difficulty medium">INTERMEDIATE</div>
+                        <div class="quest-level">~30-45 mins</div>
+                    </div>
+                    <h3>🦍 Monkey Madness I</h3>
+                    <p>Help the gnomes in their battle for supremacy</p>
+                    <div class="quest-rewards">
+                        <span>⏱️ 45 mins</span>
+                        <span>📊 Medium reqs</span>
+                        <span>🎁 D Scim unlock</span>
+                    </div>
+                    <div class="quest-price">
+                        <span class="price-label">Price:</span>
+                        <span class="price-value">25M GP</span>
+                    </div>
+                    <button class="quest-btn" onclick="orderQuest('Monkey Madness I')">Order Service</button>
+                </div>
+                
+                <div class="quest-card" data-difficulty="medium">
+                    <div class="quest-header">
+                        <div class="quest-difficulty medium">INTERMEDIATE</div>
+                        <div class="quest-level">~30 mins</div>
+                    </div>
+                    <h3>🏛️ Horror from the Deep</h3>
+                    <p>Investigate the mysterious lighthouse and defeat the Dagannoth Mother</p>
+                    <div class="quest-rewards">
+                        <span>⏱️ 30 mins</span>
+                        <span>📊 Some reqs</span>
+                        <span>🎁 God books</span>
+                    </div>
+                    <div class="quest-price">
+                        <span class="price-label">Price:</span>
+                        <span class="price-value">20M GP</span>
+                    </div>
+                    <button class="quest-btn" onclick="orderQuest('Horror from the Deep')">Order Service</button>
+                </div>
+
+                <div class="quest-card" data-difficulty="medium">
+                    <div class="quest-header">
+                        <div class="quest-difficulty medium">INTERMEDIATE</div>
+                        <div class="quest-level">~40 mins</div>
+                    </div>
+                    <h3>🧚 Fairy Tale Part II</h3>
+                    <p>Continue your adventures in Zanaris and unlock fairy rings</p>
+                    <div class="quest-rewards">
+                        <span>⏱️ 40 mins</span>
+                        <span>📊 Medium reqs</span>
+                        <span>🎁 Fairy rings</span>
+                    </div>
+                    <div class="quest-price">
+                        <span class="price-label">Price:</span>
+                        <span class="price-value">22M GP</span>
+                    </div>
+                    <button class="quest-btn" onclick="orderQuest('Fairy Tale II')">Order Service</button>
+                </div>
+
+                <div class="quest-card" data-difficulty="medium">
+                    <div class="quest-header">
+                        <div class="quest-difficulty medium">INTERMEDIATE</div>
+                        <div class="quest-level">~35 mins</div>
+                    </div>
+                    <h3>🗡️ Lost City</h3>
+                    <p>Find the lost city of Zanaris and obtain the dragon longsword</p>
+                    <div class="quest-rewards">
+                        <span>⏱️ 35 mins</span>
+                        <span>📊 Some reqs</span>
+                        <span>🎁 Zanaris access</span>
+                    </div>
+                    <div class="quest-price">
+                        <span class="price-label">Price:</span>
+                        <span class="price-value">18M GP</span>
+                    </div>
+                    <button class="quest-btn" onclick="orderQuest('Lost City')">Order Service</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experienced Quests -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">🔥 Experienced Quests</h2>
+            <p class="text-center text-muted mb-3">
+                Challenging quests with significant requirements and great rewards.
+            </p>
+            
+            <div class="quest-grid">
+                <div class="quest-card" data-difficulty="hard">
+                    <div class="quest-header">
+                        <div class="quest-difficulty hard">EXPERIENCED</div>
+                        <div class="quest-level">~60-90 mins</div>
+                    </div>
+                    <h3>🐉 Dragon Slayer II</h3>
+                    <p>Face powerful dragons and uncover a conspiracy that threatens all of Gielinor</p>
+                    <div class="quest-rewards">
+                        <span>⏱️ 90 mins</span>
+                        <span>📊 High reqs</span>
+                        <span>🎁 Vorkath access</span>
+                    </div>
+                    <div class="quest-price">
+                        <span class="price-label">Price:</span>
+                        <span class="price-value">80M GP</span>
+                    </div>
+                    <button class="quest-btn" onclick="orderQuest('Dragon Slayer II')">Order Service</button>
+                </div>
+                
+                <div class="quest-card" data-difficulty="hard">
+                    <div class="quest-header">
+                        <div class="quest-difficulty hard">EXPERIENCED</div>
+                        <div class="quest-level">~60 mins</div>
+                    </div>
+                    <h3>🐵 Monkey Madness II</h3>
+                    <p>Return to Ape Atoll to face an even greater threat</p>
+                    <div class="quest-rewards">
+                        <span>⏱️ 60 mins</span>
+                        <span>📊 High reqs</span>
+                        <span>🎁 Demonic gorillas</span>
+                    </div>
+                    <div class="quest-price">
+                        <span class="price-label">Price:</span>
+                        <span class="price-value">70M GP</span>
+                    </div>
+                    <button class="quest-btn" onclick="orderQuest('Monkey Madness II')">Order Service</button>
+                </div>
+
+                <div class="quest-card" data-difficulty="hard">
+                    <div class="quest-header">
+                        <div class="quest-difficulty hard">EXPERIENCED</div>
+                        <div class="quest-level">~45 mins</div>
+                    </div>
+                    <h3>⛰️ Making Friends with My Arm</h3>
+                    <p>Help My Arm cultivate a new type of herb on the troll plateau</p>
+                    <div class="quest-rewards">
+                        <span>⏱️ 45 mins</span>
+                        <span>📊 High reqs</span>
+                        <span>🎁 Disease-free patch</span>
+                    </div>
+                    <div class="quest-price">
+                        <span class="price-label">Price:</span>
+                        <span class="price-value">50M GP</span>
+                    </div>
+                    <button class="quest-btn" onclick="orderQuest('Making Friends')">Order Service</button>
+                </div>
+
+                <div class="quest-card" data-difficulty="hard">
+                    <div class="quest-header">
+                        <div class="quest-difficulty hard">EXPERIENCED</div>
+                        <div class="quest-level">~50 mins</div>
+                    </div>
+                    <h3>📜 Song of the Elves</h3>
+                    <p>Help restore the elven city of Prifddinas to its former glory</p>
+                    <div class="quest-rewards">
+                        <span>⏱️ 50 mins</span>
+                        <span>📊 Very high reqs</span>
+                        <span>🎁 Prifddinas access</span>
+                    </div>
+                    <div class="quest-price">
+                        <span class="price-label">Price:</span>
+                        <span class="price-value">85M GP</span>
+                    </div>
+                    <button class="quest-btn" onclick="orderQuest('Song of the Elves')">Order Service</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Master & Grandmaster Quests -->
+    <section class="section section-dark">
+        <div class="container">
+            <h2 class="section-title">👑 Master & Grandmaster Quests</h2>
+            <p class="text-center text-muted mb-3">
+                The most challenging quests with the best rewards in the game.
+            </p>
+            
+            <div class="quest-grid">
+                <div class="quest-card" data-difficulty="legendary">
+                    <div class="quest-header">
+                        <div class="quest-difficulty legendary">GRANDMASTER</div>
+                        <div class="quest-level">~120 mins</div>
+                    </div>
+                    <h3>👨‍🍳 Recipe for Disaster</h3>
+                    <p>The ultimate quest - save the Lumbridge council members from the Culinaromancer</p>
+                    <div class="quest-rewards">
+                        <span>⏱️ 120 mins</span>
+                        <span>📊 Very high reqs</span>
+                        <span>👑 Barrows Gloves</span>
+                    </div>
+                    <div class="quest-price">
+                        <span class="price-label">Price:</span>
+                        <span class="price-value">150M GP</span>
+                    </div>
+                    <button class="quest-btn" onclick="orderQuest('Recipe for Disaster')">Order Service</button>
+                </div>
+                
+                <div class="quest-card" data-difficulty="legendary">
+                    <div class="quest-header">
+                        <div class="quest-difficulty legendary">MASTER</div>
+                        <div class="quest-level">~90 mins</div>
+                    </div>
+                    <h3>🔱 Desert Treasure</h3>
+                    <p>Unlock the powerful ancient magicks spellbook</p>
+                    <div class="quest-rewards">
+                        <span>⏱️ 90 mins</span>
+                        <span>📊 High reqs</span>
+                        <span>🎁 Ancient Magicks</span>
+                    </div>
+                    <div class="quest-price">
+                        <span class="price-label">Price:</span>
+                        <span class="price-value">100M GP</span>
+                    </div>
+                    <button class="quest-btn" onclick="orderQuest('Desert Treasure')">Order Service</button>
+                </div>
+
+                <div class="quest-card" data-difficulty="legendary">
+                    <div class="quest-header">
+                        <div class="quest-difficulty legendary">GRANDMASTER</div>
+                        <div class="quest-level">~100 mins</div>
+                    </div>
+                    <h3>🌙 Lunar Diplomacy</h3>
+                    <p>Visit the moon of Lunar Isle and unlock the Lunar spellbook</p>
+                    <div class="quest-rewards">
+                        <span>⏱️ 100 mins</span>
+                        <span>📊 High reqs</span>
+                        <span>🎁 Lunar spells</span>
+                    </div>
+                    <div class="quest-price">
+                        <span class="price-label">Price:</span>
+                        <span class="price-value">90M GP</span>
+                    </div>
+                    <button class="quest-btn" onclick="orderQuest('Lunar Diplomacy')">Order Service</button>
+                </div>
+
+                <div class="quest-card" data-difficulty="legendary">
+                    <div class="quest-header">
+                        <div class="quest-difficulty legendary">GRANDMASTER</div>
+                        <div class="quest-level">~80 mins</div>
+                    </div>
+                    <h3>⛏️ A Kingdom Divided</h3>
+                    <p>Help resolve the conflict in Great Kourend and unlock new content</p>
+                    <div class="quest-rewards">
+                        <span>⏱️ 80 mins</span>
+                        <span>📊 High reqs</span>
+                        <span>🎁 Kourend unlock</span>
+                    </div>
+                    <div class="quest-price">
+                        <span class="price-label">Price:</span>
+                        <span class="price-value">95M GP</span>
+                    </div>
+                    <button class="quest-btn" onclick="orderQuest('A Kingdom Divided')">Order Service</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quest Bundles -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">📦 Quest Bundles & Packages</h2>
+            <div class="guides-grid">
+                <div class="guide-card beginner">
+                    <div class="guide-badge">BUNDLE</div>
+                    <div class="guide-icon">📜</div>
+                    <h3>All F2P Quests</h3>
+                    <p>Complete all Free-to-Play quests in one package</p>
+                    <ul class="guide-features">
+                        <li>✓ 23 F2P quests</li>
+                        <li>✓ Quest point cape (F2P)</li>
+                        <li>✓ All F2P quest rewards</li>
+                        <li>✓ Save 15% vs individual</li>
+                    </ul>
+                    <div class="quest-price mt-1-5">
+                        <span class="price-label">Bundle Price:</span>
+                        <span class="price-value">180M GP</span>
+                    </div>
+                    <button class="guide-btn" onclick="orderQuest('F2P Bundle')">Order Bundle</button>
+                </div>
+
+                <div class="guide-card intermediate">
+                    <div class="guide-badge">BUNDLE</div>
+                    <div class="guide-icon">👑</div>
+                    <h3>Quest Cape Service</h3>
+                    <p>Complete ALL quests for the Quest Point Cape</p>
+                    <ul class="guide-features">
+                        <li>✓ All 157 quests</li>
+                        <li>✓ Quest point cape</li>
+                        <li>✓ All quest rewards</li>
+                        <li>✓ Save 20% vs individual</li>
+                    </ul>
+                    <div class="quest-price mt-1-5">
+                        <span class="price-label">Bundle Price:</span>
+                        <span class="price-value">3.5B GP</span>
+                    </div>
+                    <button class="guide-btn" onclick="orderQuest('Quest Cape')">Order Bundle</button>
+                </div>
+
+                <div class="guide-card advanced">
+                    <div class="guide-badge">CUSTOM</div>
+                    <div class="guide-icon">⚙️</div>
+                    <h3>Custom Quest Package</h3>
+                    <p>Build your own quest package with specific quests</p>
+                    <ul class="guide-features">
+                        <li>✓ Choose your quests</li>
+                        <li>✓ Flexible pricing</li>
+                        <li>✓ Priority service</li>
+                        <li>✓ Bulk discounts available</li>
+                    </ul>
+                    <div class="quest-price mt-1-5">
+                        <span class="price-label">Starting at:</span>
+                        <span class="price-value">Contact us</span>
+                    </div>
+                    <button class="guide-btn" onclick="orderQuest('Custom Package')">Contact Us</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="logo-icon">🐉</div>
+                    <span class="logo-text">DRAG0NSERVICES</span>
+                </div>
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="skills.html">Skills</a>
+                    <a href="calculator.html">Calculator</a>
+                    <a href="guides.html">Guides</a>
+                    <a href="quest-prices.html">Quest Prices</a>
+                </div>
+                <p class="footer-disclaimer">© 2024 Drag0nservices. All rights reserved. Old School RuneScape™ is a trademark of Jagex Ltd. We are not affiliated with Jagex.</p>
+            </div>
+        </div>
+    </footer>
+<!-- Shopping Cart Sidebar -->
+<div class="cart-sidebar" id="cartSidebar" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Shopping cart">
+    <div class="cart-header">
+        <h2>🛒 Shopping Cart</h2>
+        <button class="close-cart" onclick="toggleCart()" aria-label="Close cart">✕</button>
+    </div>
+    
+    <div class="cart-items" id="cartItems">
+        <p class="empty-cart">Your cart is empty</p>
+    </div>
+    
+    <div class="cart-footer">
+        <div class="cart-total">
+            <span>Total:</span>
+            <span id="cartTotal">$0</span>
+        </div>
+        <button class="checkout-btn" onclick="checkout()" aria-label="Proceed to Discord checkout">
+            Proceed to Discord
+        </button>
+    </div>
+</div>
+
+<!-- Cart Overlay -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()" aria-hidden="true"></div>
+    <script src="script.js"></script>
+    <script>
+        function orderQuest(questName) {
+            alert(`📜 ${questName}\n\nReady to order this quest service?\n\n✅ Professional completion\n✅ Safe and secure\n✅ Fast turnaround\n\nJoin our Discord to place your order!`);
+        }
+    </script>
+</body>
+</html>

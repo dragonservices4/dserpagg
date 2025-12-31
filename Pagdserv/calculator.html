@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Price Calculator - Drag0nservices</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Background particles -->
+    <div class="particles" id="particles"></div>
+
+
+    <div id="siteHeader"></div>
+
+    <main id="mainContent" class="site-main">
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <h1 class="page-title">🧮 XP & Price Calculator</h1>
+            <p class="page-subtitle">Calculate the exact cost for your desired skill level</p>
+            <p class="text-muted small-note">Note: Level 99 experience uses <strong>13,034,431 XP</strong> (official values).</p>
+        </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section class="section">
+        <div class="container">
+            <div class="calculator-wrapper">
+                <div class="calculator-card">
+                    <h3 class="mb-2 text-center">Configure Your Service</h3>
+                    
+                    <div class="input-group">
+                        <label>Select Skill</label>
+                        <select id="skillSelect">
+                            <optgroup label="Combat Skills">
+                                <option value="attack">Attack</option>
+                                <option value="strength">Strength</option>
+                                <option value="defence">Defence</option>
+                                <option value="hitpoints">Hitpoints</option>
+                                <option value="ranged">Ranged</option>
+                                <option value="prayer">Prayer</option>
+                                <option value="magic">Magic</option>
+                            </optgroup>
+                            <optgroup label="Gathering Skills">
+                                <option value="woodcutting">Woodcutting</option>
+                                <option value="fishing">Fishing</option>
+                                <option value="mining">Mining</option>
+                                <option value="hunter">Hunter</option>
+                                <option value="farming">Farming</option>
+                            </optgroup>
+                            <optgroup label="Production Skills">
+                                <option value="cooking">Cooking</option>
+                                <option value="firemaking">Firemaking</option>
+                                <option value="smithing">Smithing</option>
+                                <option value="crafting">Crafting</option>
+                                <option value="fletching">Fletching</option>
+                                <option value="herblore">Herblore</option>
+                                <option value="runecrafting">Runecrafting</option>
+                                <option value="construction">Construction</option>
+                            </optgroup>
+                            <optgroup label="Support Skills">
+                                <option value="agility">Agility</option>
+                                <option value="thieving">Thieving</option>
+                                <option value="slayer">Slayer</option>
+                            </optgroup>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Training Method</label>
+                        <select id="methodSelect">
+                            <option value="">Auto (use skill default rate)</option>
+                        </select>
+                        <small class="form-help">Methods are pulled from the Skills page (best-effort). Choose a method to calculate costs using that method's rate.</small>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Current Level</label>
+                        <input type="number" id="currentLevel" placeholder="1" value="1" min="1" max="98">
+                        <small class="form-help">Enter your current skill level</small>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>Desired Level</label>
+                        <input type="number" id="desiredLevel" placeholder="99" value="99" min="2" max="99">
+                        <small class="form-help">Enter your target skill level</small>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>Price per XP (USD)</label>
+                        <div style="display:flex;gap:.6rem;align-items:center;">
+                            <input type="number" id="pricePerXP" placeholder="0.000005" value="0.000005" step="0.0000001" min="0" readonly>
+                            
+                        </div>
+                        <small class="form-help">Rate auto-loaded from our table or chosen method.</small>
+                    </div>
+                    
+                    <button type="button" class="calc-btn" onclick="calculatePrice()">
+                        <span>Calculate Total Price</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                </div>
+                
+                <div class="result-card" id="resultCard">
+                    <h3>Service Summary</h3>
+                    <div class="result-stats">
+                        <div class="stat-info">
+                            <div class="stat-label-big">
+                                <span>Required XP</span>
+                                <span id="xpRequired" class="value-big">-</span>
+                            </div>
+                        </div>
+
+                        <div class="stat-info">
+                            <div class="stat-label-big">
+                                <span>Total Price</span>
+                                <span id="totalPrice" class="value-big price-highlight">-</span>
+                            </div>
+                        </div>
+
+                        <div class="stat-bar">
+                            <div class="stat-label">
+                                <span>📊 Progress to Max</span>
+                                <span id="progressPercent">0%</span>
+                            </div>
+                            <div class="bar">
+                                <div class="bar-fill progress-bar" id="progressBar"></div>
+                            </div>
+                        </div>
+
+                        <div class="stat-info mt-1">
+                            <div class="stat-label-big">
+                                <span>Selected Skill</span>
+                                <span id="selectedSkill" class="text-primary-light">-</span>
+                            </div>
+                        </div>
+
+                        <div class="stat-info mt-1">
+                            <div class="stat-label-big">
+                                <span>Cost per 1M XP</span>
+                                <span id="costPer1M" class="value-big">-</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="result-level">
+                        <span>Level Range</span>
+                        <span id="levelRange">1 → 99</span>
+                    </div>
+
+                    <div class="mt-2 text-center">
+                        <button id="breakdownBtn" class="cta-btn secondary" type="button">Show 1 → 99 Breakdown</button>
+                        <div style="height:8px"></div>
+                        <a href="https://discord.gg/G7qbmaBC3E" class="skill-btn primary inline-block no-underline">
+                            Order on Discord
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing (compact) -->
+    <section class="section section-dark">
+        <div class="container">
+            <h2 class="section-title">💰 Pricing</h2>
+            <p class="text-center text-muted mb-1">Rates vary by method and requirements — use the <strong>1 → 99 Breakdown</strong> above or contact us on Discord for a precise quote.</p>
+            <div class="mt-2 text-center">
+                <a href="https://discord.gg/G7qbmaBC3E" class="skill-btn primary inline-block no-underline">Contact on Discord</a>
+            </div>
+        </div>
+    </section>
+
+    </main> 
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="logo-icon">🐉</div>
+                    <span class="logo-text">DRAG0NSERVICES</span>
+                </div>
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="skills.html">Skills</a>
+                    <a href="calculator.html">Calculator</a>
+                    <a href="guides.html">Guides</a>
+                    <a href="quest-prices.html">Quest Prices</a>
+                </div>
+                <p class="footer-disclaimer">© 2024 Drag0nservices. All rights reserved. Old School RuneScape™ is a trademark of Jagex Ltd. We are not affiliated with Jagex.</p>
+            </div>
+        </div>
+    </footer>
+<!-- Shopping Cart Sidebar -->
+<div class="cart-sidebar" id="cartSidebar" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Shopping cart">
+    <div class="cart-header">
+        <h2>🛒 Shopping Cart</h2>
+        <button class="close-cart" onclick="toggleCart()" aria-label="Close cart">✕</button>
+    </div>
+    
+    <div class="cart-items" id="cartItems">
+        <p class="empty-cart">Your cart is empty</p>
+    </div>
+    
+    <div class="cart-footer">
+        <div class="cart-total">
+            <span>Total:</span>
+            <span id="cartTotal">$0</span>
+        </div>
+        <button class="checkout-btn" onclick="checkout()" aria-label="Proceed to Discord checkout">
+            Proceed to Discord
+        </button>
+    </div>
+</div>
+
+<!-- Cart Overlay -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()" aria-hidden="true"></div>
+    <script src="script.js"></script>
+</body>
+</html>

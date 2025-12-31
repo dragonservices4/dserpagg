@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drag0nservices - Professional OSRS Services</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <a class="skip-link" href="#mainContent">Skip to content</a>
+    <!-- Background particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Header -->
+    <div id="siteHeader"></div> <!-- injected header will be loaded here via loadHeader() in script.js -->
+
+    <!-- Main content -->
+    <main class="site-main" id="mainContent">
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="title-word">DRAG0N</span>
+                <span class="title-word">SERVICES</span>
+            </h1>
+            <p class="hero-subtitle">Professional Old School RuneScape Services</p>
+            <p class="hero-description">
+                Trusted by thousands of players worldwide. Fast, safe, and reliable OSRS services.
+            </p>
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <div class="stat-number" data-target="2000">0</div>
+                    <div class="stat-label">Happy Customers</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" data-target="500">0</div>
+                    <div class="stat-label">Quests Completed</div>
+                </div>
+            </div>
+
+            <div class="hero-cta">
+                <a href="skills.html" class="cta-btn primary">
+                    <span>Browse Skills</span>
+                </a>
+                <a href="calculator.html" class="cta-btn secondary">
+                    <span>Price Calculator</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- "Why Choose Drag0nservices" section removed by request -->
+
+
+
+    <!-- Quick Access section removed by request -->
+
+
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="logo-icon">🐉</div>
+                    <span class="logo-text">DRAG0NSERVICES</span>
+                </div>
+                <div class="footer-links">
+                    <a href="skills.html">Skills</a>
+                    <a href="calculator.html">Calculator</a>
+                    <a href="guides.html">Guides</a>
+                    <a href="quest-prices.html">Quest Prices</a>
+                </div>
+                <p class="footer-disclaimer">© 2024 Drag0nservices. All rights reserved. Old School RuneScape™ is a trademark of Jagex Ltd. We are not affiliated with Jagex.</p>
+            </div>
+        </div>
+    </footer>
+
+<!-- Shopping Cart Sidebar -->
+<div class="cart-sidebar" id="cartSidebar" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Shopping cart">
+    <div class="cart-header">
+        <h2>🛒 Shopping Cart</h2>
+        <button class="close-cart" onclick="toggleCart()" aria-label="Close cart">✕</button>
+    </div>
+    
+    <div class="cart-items" id="cartItems">
+        <p class="empty-cart">Your cart is empty</p>
+    </div>
+    
+    <div class="cart-footer">
+        <div class="cart-total">
+            <span>Total:</span>
+            <span id="cartTotal">$0</span>
+        </div>
+        <button class="checkout-btn" onclick="checkout()" aria-label="Proceed to Discord checkout">
+            Proceed to Discord
+        </button>
+    </div>
+</div>
+
+<!-- Cart Overlay -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()" aria-hidden="true"></div>
+    <script src="script.js"></script>
+</body>
+</html>
